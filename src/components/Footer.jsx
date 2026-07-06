@@ -6,30 +6,38 @@ const Footer = () => {
 
   return (
     <footer className="footer">
+      <div className="footer-glow"></div>
+      
       <div className="footer-content">
         <div className="footer-section">
-          <h3>About</h3>
-          <p>FIFA World Cup 2026 - The official website for the most prestigious football tournament in the world.</p>
+          <h3>⚽ ABOUT</h3>
+          <p>FIFA World Cup 2026 - The ultimate gaming experience for the world's greatest tournament.</p>
         </div>
+        
         <div className="footer-section">
-          <h3>Quick Links</h3>
+          <h3>🎮 FEATURES</h3>
           <ul>
-            <li><a href="#">Schedule</a></li>
-            <li><a href="#">Standings</a></li>
-            <li><a href="#">Teams</a></li>
+            <li><a href="#">Live Schedule</a></li>
+            <li><a href="#">Rankings</a></li>
+            <li><a href="#">Teams & Squads</a></li>
+            <li><a href="#">Venues</a></li>
           </ul>
         </div>
+        
         <div className="footer-section">
-          <h3>Follow Us</h3>
+          <h3>🌐 FOLLOW US</h3>
           <div className="social-links">
-            <a href="#">𝕏</a>
-            <a href="#">f</a>
-            <a href="#">📷</a>
+            <a href="#" className="social-link">𝕏</a>
+            <a href="#" className="social-link">f</a>
+            <a href="#" className="social-link">📷</a>
+            <a href="#" className="social-link">▶</a>
           </div>
         </div>
       </div>
+
       <div className="footer-bottom">
-        <p>&copy; {currentYear} FIFA World Cup 2026. All rights reserved.</p>
+        <p>© {currentYear} FIFA World Cup 2026 | Powered by Gaming Engine</p>
+        <p className="footer-credit">Design & Development</p>
       </div>
     </footer>
   )

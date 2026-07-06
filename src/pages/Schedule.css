@@ -1,79 +1,150 @@
 .schedule {
   width: 100%;
+  animation: slideIn 0.6s ease-out;
 }
 
-.schedule h1 {
-  font-size: 2.5rem;
-  margin-bottom: 2rem;
-  color: #1f4788;
+.schedule .section-header {
   text-align: center;
+  margin-bottom: 3rem;
+}
+
+.schedule .section-header h1 {
+  font-size: 2.8rem;
+  color: var(--secondary);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  font-weight: 900;
+}
+
+.schedule .header-line {
+  width: 150px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--secondary), var(--accent));
+  margin: 0 auto;
 }
 
 .phase-selector {
   display: flex;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
   justify-content: center;
   flex-wrap: wrap;
 }
 
 .phase-btn {
-  padding: 10px 25px;
-  border: 2px solid #1f4788;
+  padding: 12px 30px;
+  border: 2px solid var(--secondary);
   background: transparent;
-  color: #1f4788;
-  border-radius: 12px;
+  color: var(--secondary);
+  border-radius: 4px;
   cursor: pointer;
-  font-weight: 600;
-  transition: all 0.3s ease;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
 }
 
-.phase-btn.active,
+.phase-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--secondary), var(--accent));
+  z-index: -1;
+  transition: left 0.3s ease;
+}
+
 .phase-btn:hover {
-  background: #1f4788;
-  color: white;
-  transform: translateY(-3px);
+  left: 0;
+}
+
+.phase-btn.active {
+  background: linear-gradient(90deg, var(--secondary), var(--accent));
+  color: var(--primary);
+  box-shadow: 0 0 25px rgba(0, 217, 255, 0.6);
+}
+
+.phase-btn.active::before {
+  left: 0;
 }
 
 .matches-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
   gap: 2rem;
 }
 
 .match-card {
-  background: white;
-  border-radius: 12px;
+  background: linear-gradient(135deg, var(--card-bg) 0%, rgba(26, 31, 58, 0.8) 100%);
+  border-radius: 8px;
   padding: 2rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  border-left: 5px solid #d4af37;
-  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(0, 217, 255, 0.3);
+  transition: var(--transition);
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+}
+
+.match-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(0, 217, 255, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
 }
 
 .match-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  transform: translateY(-10px);
+  border-color: var(--secondary);
+  box-shadow: 0 0 40px rgba(0, 217, 255, 0.5), inset 0 0 20px rgba(0, 217, 255, 0.1);
 }
 
-.match-date {
+.match-stage-badge {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: linear-gradient(135deg, var(--accent), #ff1744);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.match-info {
   display: flex;
   justify-content: space-between;
   margin-bottom: 1.5rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid #eee;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+  position: relative;
+  z-index: 1;
 }
 
-.date {
-  font-weight: 600;
-  color: #1f4788;
+.match-date {
+  font-weight: 700;
+  color: var(--secondary);
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
-.time {
-  background: #d4af37;
-  color: #1f4788;
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
-  font-weight: 600;
+.match-time {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
 }
 
 .match-teams {
@@ -82,38 +153,76 @@
   align-items: center;
   gap: 1rem;
   margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
 }
 
 .team {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.75rem;
+  width: 100%;
+  justify-content: center;
 }
 
 .team-flag {
   font-size: 2rem;
 }
 
+.team-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
 .vs {
-  color: #666666;
+  color: var(--accent);
   font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 .match-venue {
-  color: #666666;
-  margin-bottom: 1rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  letter-spacing: 1px;
 }
 
-.match-stage {
+.match-action {
   display: inline-block;
-  background: #1f4788;
-  color: white;
-  padding: 0.5rem 1rem;
-  border-radius: 20px;
-  font-size: 0.85rem;
+  width: 100%;
+  text-align: center;
+  background: linear-gradient(135deg, var(--secondary), var(--tertiary));
+  color: var(--primary);
+  padding: 10px;
+  border-radius: 4px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: var(--transition);
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 1;
+}
+
+.match-card:hover .match-action {
+  box-shadow: 0 0 20px rgba(0, 217, 255, 0.6);
+  transform: scale(1.05);
 }
 
 @media (max-width: 768px) {
+  .schedule .section-header h1 {
+    font-size: 1.8rem;
+  }
+
   .matches-container {
     grid-template-columns: 1fr;
   }
