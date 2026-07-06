@@ -1,0 +1,107 @@
+.teams {
+  width: 100%;
+}
+
+.teams h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: #1f4788;
+  text-align: center;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666666;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.group-section {
+  margin-bottom: 3rem;
+}
+
+.group-title {
+  font-size: 1.8rem;
+  color: #d4af37;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid #1f4788;
+}
+
+.teams-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.team-card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.team-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.team-flag-large {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+}
+
+.team-card h3 {
+  font-size: 1.5rem;
+  color: #1f4788;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.team-coach {
+  color: #666666;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  flex: 1;
+}
+
+.view-roster {
+  background: #d4af37;
+  color: #1f4788;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.view-roster:hover {
+  background: #ffeb3b;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+  .teams h1 {
+    font-size: 1.8rem;
+  }
+
+  .group-title {
+    font-size: 1.4rem;
+  }
+
+  .teams-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .team-flag-large {
+    font-size: 3rem;
+  }
+}

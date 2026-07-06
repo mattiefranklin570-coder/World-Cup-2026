@@ -1,0 +1,102 @@
+.standings {
+  width: 100%;
+}
+
+.standings h1 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: #1f4788;
+  text-align: center;
+}
+
+.group-selector {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.group-btn {
+  padding: 10px 20px;
+  border: 2px solid #1f4788;
+  background: transparent;
+  color: #1f4788;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.group-btn.active,
+.group-btn:hover {
+  background: #1f4788;
+  color: white;
+  transform: translateY(-3px);
+}
+
+.standings-table-container {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+  overflow-x: auto;
+}
+
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.standings-table thead {
+  background: linear-gradient(135deg, #1f4788 0%, #2c5aa0 100%);
+  color: white;
+}
+
+.standings-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.standings-table td {
+  padding: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.standings-table tbody tr:hover {
+  background: rgba(31, 71, 136, 0.05);
+}
+
+.rank-cell {
+  font-weight: bold;
+  color: #1f4788;
+}
+
+.stat-green {
+  color: #4caf50;
+  font-weight: 600;
+}
+
+.stat-red {
+  color: #e53935;
+  font-weight: 600;
+}
+
+.points-cell {
+  font-weight: bold;
+  color: #1f4788;
+}
+
+@media (max-width: 768px) {
+  .standings-table {
+    font-size: 0.85rem;
+  }
+
+  .standings-table th,
+  .standings-table td {
+    padding: 0.6rem;
+  }
+}

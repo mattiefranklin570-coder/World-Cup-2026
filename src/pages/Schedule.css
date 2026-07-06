@@ -1,0 +1,128 @@
+.schedule {
+  width: 100%;
+}
+
+.schedule h1 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: #1f4788;
+  text-align: center;
+}
+
+.phase-selector {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.phase-btn {
+  padding: 10px 25px;
+  border: 2px solid #1f4788;
+  background: transparent;
+  color: #1f4788;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.phase-btn.active,
+.phase-btn:hover {
+  background: #1f4788;
+  color: white;
+  transform: translateY(-3px);
+}
+
+.matches-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.match-card {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid #d4af37;
+  transition: all 0.3s ease;
+}
+
+.match-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.match-date {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.date {
+  font-weight: 600;
+  color: #1f4788;
+}
+
+.time {
+  background: #d4af37;
+  color: #1f4788;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.match-teams {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.team-flag {
+  font-size: 2rem;
+}
+
+.vs {
+  color: #666666;
+  font-size: 0.9rem;
+}
+
+.match-venue {
+  color: #666666;
+  margin-bottom: 1rem;
+}
+
+.match-stage {
+  display: inline-block;
+  background: #1f4788;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .matches-container {
+    grid-template-columns: 1fr;
+  }
+
+  .phase-selector {
+    flex-direction: column;
+  }
+
+  .phase-btn {
+    width: 100%;
+  }
+}

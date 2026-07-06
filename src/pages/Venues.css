@@ -1,0 +1,79 @@
+.venues {
+  width: 100%;
+}
+
+.venues h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: #1f4788;
+  text-align: center;
+}
+
+.venues .subtitle {
+  text-align: center;
+  color: #666666;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.venues-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.venue-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.venue-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.venue-image {
+  width: 100%;
+  height: 200px;
+  background: linear-gradient(135deg, #1f4788 0%, #2c5aa0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+}
+
+.venue-info {
+  padding: 1.5rem;
+}
+
+.venue-name {
+  font-size: 1.3rem;
+  color: #1f4788;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+.venue-location {
+  color: #666666;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.venue-capacity {
+  color: #666666;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 768px) {
+  .venues h1 {
+    font-size: 1.8rem;
+  }
+
+  .venues-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+}
